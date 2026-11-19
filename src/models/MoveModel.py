@@ -153,8 +153,8 @@ class MoveModel:
     def __get_old_moves(self):
         query = f"""
         SELECT player_move.move_id, move.move_type, move.rank, move.move_target
-        FROM player_move
-        LEFT JOIN move
+        FROM game.player_move
+        LEFT JOIN game.move
         ON player_move.move_id = move.id
         WHERE player_move.player_id = {self.player.player_id};
         """
@@ -213,7 +213,7 @@ class MoveModel:
     
     @staticmethod
     def __get_last_id():
-        query = "SELECT IDENT_CURRENT('move') AS last_id"
+        query = "SELECT IDENT_CURRENT('game.move') AS last_id"
         Connector.execute(query)
         #[(last_id)]
         MoveModel.last_id = Connector.result()[0][0]
@@ -227,7 +227,7 @@ class MoveModel:
         where_clause_statement = where_clause_statement[:-1]
         where_clause_statement = "(" + where_clause_statement + ")"
         
-        query = f"SELECT player_id, move_id FROM player_move WHERE player_id IN {where_clause_statement}"
+        query = f"SELECT player_id, move_id FROM game.player_move WHERE player_id IN {where_clause_statement}"
         
         Connector.execute(query)
         #result = [(player_id, move_id)]
@@ -247,7 +247,7 @@ class MoveModel:
         where_clause_statement = where_clause_statement[:-1]
         where_clause_statement = "(" + where_clause_statement + ")"
         
-        query = f"SELECT id, move_type, rank, move_target FROM move WHERE id IN {where_clause_statement}"
+        query = f"SELECT id, move_type, rank, move_target FROM game.move WHERE id IN {where_clause_statement}"
         
         Connector.execute(query)
         result = Connector.result()
@@ -321,8 +321,8 @@ class MoveModel:
     def __get_player_moves(player_id: int):
         query = f"""
         SELECT move.id, move.move_type, move.rank, move.move_target
-        FROM player_move
-        LEFT JOIN move
+        FROM game.player_move
+        LEFT JOIN game.move
         ON move.id = player_move.move_id
         WHERE player_id = {player_id}
         """

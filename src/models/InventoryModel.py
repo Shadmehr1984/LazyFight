@@ -18,7 +18,7 @@ class InventoryModel:
         where_clause_statement = where_clause_statement[:-1]
         where_clause_statement =  "(" + where_clause_statement + ")"
         
-        query = f"SELECT player_id, item_name, item_count FROM player_inventory WHERE player_id IN {where_clause_statement}"
+        query = f"SELECT player_id, item_name, item_count FROM game.player_inventory WHERE player_id IN {where_clause_statement}"
         
         Connector.execute(query)
         result = Connector.result()
@@ -40,7 +40,7 @@ class InventoryModel:
     def load_player_inventory(player_id: int) -> Inventory:
         InventoryModel.__exists(player_id)
         
-        query = f"SELECT item_name, item_count FROM player_inventory WHERE player_id = {player_id}"
+        query = f"SELECT item_name, item_count FROM game.player_inventory WHERE player_id = {player_id}"
         
         Connector.execute(query)
         items = Connector.result()

@@ -90,7 +90,7 @@ class PlayerModel:
         Connector.execute(query, commit=True)
         
         #get player id
-        query = "SELECT IDENT_CURRENT('player') AS last_id;"
+        query = "SELECT IDENT_CURRENT('game.player') AS last_id;"
         
         Connector.execute(query)
         
