@@ -106,7 +106,7 @@ class InventoryModel:
     
     @staticmethod
     def __exists(player_id: int):
-        Connector.execute(f"SELECT COUNT(*) FROM dbo.player WHERE id = {player_id}")
+        Connector.execute(f"SELECT COUNT(*) FROM game.player WHERE id = {player_id}")
         
         #result is a list of tuples
         result = Connector.result()[0][0]
@@ -125,7 +125,7 @@ class InventoryModel:
     def __get_old_inventory(self):
         old_inventory = None
         
-        Connector.execute(f"SELECT item_name, item_count FROM dbo.player_inventory WHERE player_id = {self.player_id}")
+        Connector.execute(f"SELECT item_name, item_count FROM game.player_inventory WHERE player_id = {self.player_id}")
         old_inventory = Connector.result()
         
         return old_inventory
@@ -157,7 +157,7 @@ class InventoryModel:
         
         where_clause_statement = f"WHERE player_id = {self.player_id} AND item_name IN ({where_clause_statement})"
         
-        query = "UPDATE [dbo].[player_inventory]\nSET item_count = CASE item_name\n"
+        query = "UPDATE [game].[player_inventory]\nSET item_count = CASE item_name\n"
         query += set_clause_statement
         query += "END\n"
         query += where_clause_statement
@@ -177,7 +177,7 @@ class InventoryModel:
         #delete last \n and last ','
         values_clause_statement = values_clause_statement[:-2]
         
-        query = "INSERT INTO [dbo].[player_inventory](player_id, item_name, item_count)\n"
+        query = "INSERT INTO [game].[player_inventory](player_id, item_name, item_count)\n"
         query += "VALUES"
         query += values_clause_statement
         query += ";"
@@ -198,7 +198,7 @@ class InventoryModel:
         
         where_clause_statement = "(" + where_clause_statement + ")"
         
-        query = "DELETE FROM [dbo].[player_inventory]\n"
+        query = "DELETE FROM [game].[player_inventory]\n"
         query += f"WHERE player_id = {self.player_id} AND item_name IN"
         query += where_clause_statement
         query += ";"

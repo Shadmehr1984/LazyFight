@@ -33,7 +33,7 @@ class PlayerModel:
         if (len(update_attrs) == 0):
             return ""
         
-        query = "UPDATE [dbo].[player]\n"
+        query = "UPDATE [game].[player]\n"
         query += "SET \n"
         for key in update_attrs.keys():
             query += f"{key} = {update_attrs[key]}, "
@@ -62,7 +62,7 @@ class PlayerModel:
             ,[exp]
             ,[player_group]
             ,[base_defense]
-        FROM [LazyFight].[dbo].[player]
+        FROM [LazyFight].[game].[player]
         WHERE [id] = {self.player.player_id}
         """
         
@@ -82,7 +82,7 @@ class PlayerModel:
     
     def __insert_new_player(self):
         query = ""
-        query += "INSERT INTO [dbo].[player](name, rank, max_hp, exp, player_group, base_defense)\n"
+        query += "INSERT INTO [game].[player](name, rank, max_hp, exp, player_group, base_defense)\n"
         query += "VALUES"
         query += f"(\'{self.player.name}\', {self.player.rank}, {self.player.max_hp}, {self.player.exp}, \'{self.player.group.name}\', {self.player.base_defense})"
         query += ";"
@@ -109,7 +109,7 @@ class PlayerModel:
         ,[exp]
         ,[player_group]
         ,[base_defense]
-        FROM [LazyFight].[dbo].[player];
+        FROM [LazyFight].[game].[player];
         """
         
         Connector.execute(query)

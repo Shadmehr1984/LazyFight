@@ -85,7 +85,7 @@ class MoveModel:
         
         where_clause_statement = f"WHERE id IN ({where_clause_statement})"
         
-        query = "UPDATE [dbo].[move]\nSET rank = CASE id\n"
+        query = "UPDATE [game].[move]\nSET rank = CASE id\n"
         query += set_clause_statement
         query += "END\n"
         query += where_clause_statement
@@ -116,13 +116,13 @@ class MoveModel:
         #delete last , and \n
         next_value_clause_statement = next_value_clause_statement[:-2]
         #before insert should set IDENTITY_INSERT to ON
-        query = "SET IDENTITY_INSERT [dbo].[move] ON;\n"
+        query = "SET IDENTITY_INSERT [game].[move] ON;\n"
         
-        query += "INSERT INTO [dbo].[move](id, move_type, rank, move_target)\n"
+        query += "INSERT INTO [game].[move](id, move_type, rank, move_target)\n"
         query += "VALUES"
         query += value_clause_statement
         query += ";\n"
-        query += "INSERT INTO [dbo].[player_move](player_id, move_id)\n"
+        query += "INSERT INTO [game].[player_move](player_id, move_id)\n"
         query += "VALUES"
         query += next_value_clause_statement
         query += ";"
@@ -143,7 +143,7 @@ class MoveModel:
         
         where_clause_statement = "(" + where_clause_statement + ")"
         
-        query = "DELETE FROM [dbo].[move]\n"
+        query = "DELETE FROM [game].[move]\n"
         query += "WHERE id IN"
         query += where_clause_statement
         query += ";"
@@ -301,7 +301,7 @@ class MoveModel:
     
     @staticmethod
     def __exists(player_id: int):
-        Connector.execute(f"SELECT COUNT(*) FROM dbo.player WHERE id = {player_id}")
+        Connector.execute(f"SELECT COUNT(*) FROM game.player WHERE id = {player_id}")
         
         #result is a list of tuples
         result = Connector.result()[0][0]
